@@ -1,0 +1,20 @@
+class Solution(object):
+    def isAnagram(self, s, t):
+        count = {}
+
+        if len(s) != len(t):
+            return False
+
+        for ch in s:
+            c = ch.lower()
+            if c in count:
+                count[c] = count[c] + 1
+            else: 
+                count[c] = 1
+
+        for ch in t:
+            c = ch.lower()
+            if c not in count or count[c]==0:
+                return False
+            count[c] = count[c] - 1
+        return True
